@@ -1,8 +1,11 @@
+/// obj_PowerUpSpawner - Step
+if (!instance_exists(obj_GameManager) || obj_GameManager.state != "fight") exit;
+if (global.hitstop > 0) exit;
 
-// Spawns the object
-// instance_create_layer(irandom_range(0,608),irandom_range(0,-32),"Instances",obj_PowerUp)
-// Repeat this code
-// alarm[1] = 10;
-
-
-
+spawn_timer -= 1;
+if (spawn_timer <= 0) {
+    spawn_timer = irandom_range(420, 720);
+    if (instance_number(obj_PowerUp) < 2) {
+        instance_create_layer(random_range(80, room_width - 80), -30, "Instances", obj_PowerUp);
+    }
+}
