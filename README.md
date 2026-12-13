@@ -1,6 +1,10 @@
 # 🫟 Slime Wars
 
-> **A fast-paced 2-player local arena fighting game built with GameMaker.**
+> **A chaotic 2–4 player local arena fighting game built with GameMaker.**
+
+<p align="center">
+  <img src="docs/intro.gif" alt="Slime Wars intro: four slimes drop into the arena, clash, and the logo appears" width="720">
+</p>
 
 **Slime Wars** is a chaotic local multiplayer fighting game for **2 to 4 players** (keyboard, gamepads or CPU bots). Slimes shrink when they take hits and grow when they grab power-ups. Last slime standing wins the round.
 
@@ -201,6 +205,8 @@ This project focuses on learning and implementing core **2D game development** c
 ## 📸 Screenshots
 
 Press **`F12`** while playing to save a screenshot. GameMaker writes it to the game's save folder (on Windows, a `screenshots` folder inside `%LOCALAPPDATA%` under the game's name).
+
+The animation at the top of this page is the game's intro cinematic, rendered frame by frame from the same timeline and sprites as `obj_Intro`.
 
 Screenshots go in [`docs/screenshots/`](docs/screenshots/). Gameplay images will be added there soon:
 

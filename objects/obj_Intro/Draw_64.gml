@@ -85,7 +85,7 @@ if (t >= 700) {
     var _title = "SLIME WARS";
     var _n = string_length(_title);
     var _scale = 9;
-    var _cw = 8 * _scale;
+    var _cw = 10 * _scale;   // wide spacing so letters like W and M do not overlap
     var _x0 = GAME_W / 2 - (_n - 1) * _cw / 2;
     for (var c = 1; c <= _n; c++) {
         var _lt = t - 700 - c * 6;
