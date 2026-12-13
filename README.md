@@ -165,7 +165,7 @@ slime-wars-game/
 ├── rooms/          # Game arenas and scenes
 ├── scripts/        # Config, input/AI, effects and level data
 ├── fonts/          # Game fonts
-└── slime combat 2.yyp   # GameMaker project file
+└── slime wars.yyp       # GameMaker project file
 ```
 
 ## 🛠️ Development
