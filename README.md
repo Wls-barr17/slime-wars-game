@@ -70,7 +70,7 @@ Built with **GameMaker Studio 2**, the project focuses on responsive movement, c
 | Join / ready | `C` | `Num0` | `A` |
 | Start | `Space` | `Enter` | `Start` |
 
-`TAB` adds a CPU player, `Backspace` removes one, `ESC` pauses, `F12` saves a screenshot.
+`TAB` adds a CPU player, `Backspace` removes one, `ESC` pauses, `F12` saves a screenshot, `Alt+Enter` toggles fullscreen.
 
 ---
 

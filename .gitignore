@@ -1,0 +1,3 @@
+# Build output (attach builds to GitHub Releases instead)
+*.exe
+*.zip
