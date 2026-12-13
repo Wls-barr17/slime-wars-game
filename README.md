@@ -2,7 +2,7 @@
 
 > **A fast-paced 2-player local arena fighting game built with GameMaker.**
 
-**Slime Wars** is a chaotic local multiplayer fighting game where two slime warriors battle in a compact arena. Move, jump, attack, collect power-ups, and outplay your opponent to claim victory.
+**Slime Wars** is a chaotic local multiplayer fighting game for **2 to 4 players** (keyboard, gamepads or CPU bots). Slimes shrink when they take hits and grow when they grab power-ups. Last slime standing wins the round.
 
 Built with **GameMaker Studio 2**, the project focuses on responsive movement, collision detection, combat mechanics, and a fun arcade-style experience.
 
@@ -10,54 +10,67 @@ Built with **GameMaker Studio 2**, the project focuses on responsive movement, c
 
 ## 🎮 Gameplay
 
-Two slime warriors enter the arena with one goal: **defeat the opponent**.
+1. **Intro**: an animated cinematic plays the first time the game opens (any key skips it).
+2. **Lobby**: each player joins with their device and picks one of 4 slimes. Press `TAB` to add CPU bots.
+3. **Level select**: choose one of 5 arenas, or **Galactic Tour** to play all of them in order.
+4. **Fight**: best of 3 rounds (first to 3 on Galactic Tour). The winner gets crowned on the victory screen.
 
-Move around the arena, jump over attacks, strike at the right moment, and use power-ups to gain an advantage.
+### 🫟 Characters
+
+| Slime | Style | Special |
+|---|---|---|
+| **BRASA** | Balanced | Strong fireballs |
+| **ESCARCHA** | Fast | Shots freeze and slow enemies |
+| **MUSGO** | Heavy | 130 HP, brutal punches, huge knockback |
+| **CHISPA** | Agile | Triple jump, rapid fire, low HP |
+
+### 🌌 Levels
+
+| # | Level | Feature |
+|---|---|---|
+| 1 | Purple Planet | The original hand-made arena |
+| 2 | Mushroom Forest | Mushroom-cap platforms, glowing spores |
+| 3 | Bone Desert | Mesas, wooden platforms, sandstorm |
+| 4 | Crystal Moon | Low gravity and a bottomless pit |
+| 5 | Volcanic Core | Lava pit that burns and launches you |
 
 ### 🏆 Win Condition
 
-- Each player starts with a health bar.
-- Successful attacks reduce the opponent's health.
-- When a player's health reaches **0**, they are defeated.
-- The remaining player wins the round.
+- Each slime has health; its **size shows its health**: it shrinks with every hit.
+- Falling into a pit or touching lava hurts too.
+- Power-ups fall from the sky: they heal and make you grow.
+- Last slime alive wins the round.
 
 ---
 
 ## ✨ Features
 
-- 🕹️ **Local 2-player multiplayer**
-- ⚔️ **Real-time combat**
-- 💥 **Attack and hit detection system**
-- ❤️ **Player health system**
-- ⚡ **Random power-ups**
-- 🏃 **Responsive movement and jumping**
-- 🎨 **Custom pixel-art sprites**
-- ✨ **Particle effects**
-- 🔊 **Gameplay sound effects**
-- 🔄 **Round restart system**
-- 🏟️ **Arena-based gameplay**
+- 🕹️ **Local multiplayer for 2–4 players** (2 keyboards + gamepads)
+- 🤖 **CPU bots** to fill empty slots
+- 🫟 **4 characters** with different stats and abilities
+- 🌌 **5 levels** with their own backgrounds, platforms and hazards
+- 🎬 **Animated intro** cinematic
+- ⚔️ Punches, projectiles, knockback, hit-stop and invulnerability frames
+- ✨ Particles, screen shake, hit flash, squash & stretch, shadows
+- ❤️ HUD with animated health bars and round counters
+- 🔄 Rematch / main menu from the victory and pause screens
 
 ---
 
 ## 🎯 Controls
 
-### 🟢 Player 1
+| Action | Keyboard 1 | Keyboard 2 | Gamepad |
+|---|---|---|---|
+| Move | `A` / `D` | `←` / `→` | Stick / D-pad |
+| Jump (double jump) | `W` | `↑` | `A` |
+| Drop through platform | `S` | `↓` | Down |
+| Punch | `C` | `Num0` or `.` | `X` |
+| Shoot | `V` | `Right Ctrl` or `-` | `B` / `Y` |
+| Sprint | `Left Shift` | `Right Shift` | Triggers / bumpers |
+| Join / ready | `C` | `Num0` | `A` |
+| Start | `Space` | `Enter` | `Start` |
 
-| Action | Key |
-|---|---|
-| Move Left | `A` |
-| Move Right | `D` |
-| Jump | `W` |
-| Attack | `F` |
-
-### 🔵 Player 2
-
-| Action | Key |
-|---|---|
-| Move Left | `←` |
-| Move Right | `→` |
-| Jump | `↑` |
-| Attack | `Enter` |
+`TAB` adds a CPU player, `Backspace` removes one, `ESC` pauses.
 
 ---
 
@@ -148,9 +161,11 @@ slime-wars-game/
 ├── sounds/         # Gameplay sound effects
 ├── objects/        # Game objects and entities
 ├── rooms/          # Game arenas and scenes
-├── scripts/        # Gameplay logic
+├── scripts/        # Config, input/AI, effects and level data
+├── shaders/        # Slime colour shader (4 characters from 2 sprite sets)
 ├── fonts/          # Game fonts
-└── SlimeWars.yyp   # GameMaker project file
+└── slime combat 2.yyp   # GameMaker project file
+```
 
 ## 🛠️ Development
 
@@ -172,15 +187,15 @@ This project focuses on learning and implementing core **2D game development** c
 
 ## 🗺️ Future Improvements
 
-- [ ] Add more playable characters
-- [ ] Add new arenas
+- [x] Add more playable characters
+- [x] Add new arenas
 - [ ] Add new attacks and abilities
 - [ ] Expand the power-up system
 - [ ] Add character-specific abilities
-- [ ] Add round-based scoring
-- [ ] Add a main menu and settings
-- [ ] Improve visual effects and animations
-- [ ] Add background music
+- [x] Add round-based scoring
+- [ ] Add a settings menu
+- [x] Improve visual effects and animations
+- [x] Add background music
 - [ ] Add additional game modes
 - [ ] Add online multiplayer
 
