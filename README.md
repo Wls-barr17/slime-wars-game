@@ -204,17 +204,28 @@ This project focuses on learning and implementing core **2D game development** c
 
 ## 📸 Screenshots
 
-Press **`F12`** while playing to save a screenshot. GameMaker writes it to the game's save folder (on Windows, a `screenshots` folder inside `%LOCALAPPDATA%` under the game's name).
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/lobby.png" alt="Choose your slime - 2 to 4 players, keyboard, gamepad or CPU"><br><sub><b>Choose your slime - 2 to 4 players, keyboard, gamepad or CPU</b></sub></td>
+    <td width="50%"><img src="docs/screenshots/level-select.png" alt="Level select - 5 levels or the Galactic Tour"><br><sub><b>Level select - 5 levels or the Galactic Tour</b></sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/purple-planet.png" alt="1. Purple Planet"><br><sub><b>1. Purple Planet</b></sub></td>
+    <td width="50%"><img src="docs/screenshots/mushroom-forest.png" alt="2. Mushroom Forest"><br><sub><b>2. Mushroom Forest</b></sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/bone-desert.png" alt="3. Bone Desert"><br><sub><b>3. Bone Desert</b></sub></td>
+    <td width="50%"><img src="docs/screenshots/crystal-moon.png" alt="4. Crystal Moon - low gravity"><br><sub><b>4. Crystal Moon - low gravity</b></sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/volcanic-core.png" alt="5. Volcanic Core - mind the lava"><br><sub><b>5. Volcanic Core - mind the lava</b></sub></td>
+    <td width="50%"><img src="docs/screenshots/round-win.png" alt="Round results"><br><sub><b>Round results</b></sub></td>
+  </tr>
+</table>
 
-The animation at the top of this page is the game's intro cinematic, rendered frame by frame from the same timeline and sprites as `obj_Intro`.
+Captured in-game (1920×1080) during a match against 3 CPU players.
 
-Screenshots go in [`docs/screenshots/`](docs/screenshots/). Gameplay images will be added there soon:
-
-- Intro cinematic
-- Character select lobby
-- Level select
-- A 4-player fight in each of the 5 levels
-- Victory screen
+Press **`F12`** while playing to save your own screenshot. On Windows it goes to `%LOCALAPPDATA%\slime_wars\screenshots`.
 
 ---
 
