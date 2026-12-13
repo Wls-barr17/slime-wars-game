@@ -160,7 +160,6 @@ slime-wars-game/
 ├── objects/        # Game objects and entities
 ├── rooms/          # Game arenas and scenes
 ├── scripts/        # Config, input/AI, effects and level data
-├── shaders/        # Slime colour shader (4 characters from 2 sprite sets)
 ├── fonts/          # Game fonts
 └── slime combat 2.yyp   # GameMaker project file
 ```

@@ -51,12 +51,25 @@ global.sprite_sets = {
         jump_up: spr_BlueSlimeJumpUp, jump_down: spr_BlueSlimeJumpDown,
         hit: spr_BlueSlimeHit, shoot: spr_BlueSlimeShoot, ball: spr_BlueSlimeBallR,
         facing: -1
+    },
+    // Recoloured copies of the blue (MOSS) and red (SPARK) sprites
+    moss: {
+        idle: spr_MossSlimeIdle, run: spr_MossSlimeRun, sprint: spr_MossSlimeSprint,
+        jump_up: spr_MossSlimeJumpUp, jump_down: spr_MossSlimeJumpDown,
+        hit: spr_MossSlimeHit, shoot: spr_MossSlimeShoot, ball: spr_MossSlimeBallR,
+        facing: -1
+    },
+    spark: {
+        idle: spr_SparkSlimeIdle, run: spr_SparkSlimeRun, sprint: spr_SparkSlimeSprint,
+        jump_up: spr_SparkSlimeJumpUp, jump_down: spr_SparkSlimeJumpDown,
+        hit: spr_SparkSlimeHit, shoot: spr_SparkSlimeShoot, ball: spr_SparkSlimeBallR,
+        facing: 1
     }
 };
 
 // ---------------------------------------------------------------------
-//  The 4 characters. "hue" rotates the sprite colour with the shader
-//  sh_SlimeColor (fraction of a turn: 0.14 = +50 degrees).
+//  The 4 characters. Each one uses its own sprite set (see above).
+//  "hue" is kept at 0: colours are baked into the sprites (no shaders).
 //  shot_effect: "none" | "slow" (freezes) | "heavy" (big knockback)
 // ---------------------------------------------------------------------
 global.characters = [
@@ -76,14 +89,14 @@ global.characters = [
     },
     {
         name: "MOSS", desc: "Heavy. Brutal punches and lots of HP.",
-        sprites: "blue", hue: -0.17, color: make_colour_rgb(110, 220, 90),
+        sprites: "moss", hue: 0, color: make_colour_rgb(110, 220, 90),
         max_hp: 130, walk: 4.2, sprint: 6.3, jump: 9.6, jumps: 2, weight: 1.6,
         punch_dmg: 22, punch_cd: 30, shot_dmg: 12, shot_speed: 7.5, shot_cd: 40,
         shot_effect: "heavy"
     },
     {
         name: "SPARK", desc: "Agile. Triple jump and rapid fire.",
-        sprites: "red", hue: 0.14, color: make_colour_rgb(255, 210, 60),
+        sprites: "spark", hue: 0, color: make_colour_rgb(255, 210, 60),
         max_hp: 80, walk: 6, sprint: 9, jump: 10.5, jumps: 3, weight: 0.8,
         punch_dmg: 12, punch_cd: 16, shot_dmg: 7, shot_speed: 12, shot_cd: 16,
         shot_effect: "none"

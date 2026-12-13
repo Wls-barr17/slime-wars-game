@@ -1,19 +1,13 @@
 // =====================================================================
 //  scr_Fx - Visual effects and sound
 //  Particles, camera shake, hit flash, outlined text,
-//  colour-shifted slime drawing (shader) and music.
+//  slime drawing with hit flash (no shaders) and music.
 // =====================================================================
 
-/// Initialises shader and particle types (safe to call several times)
+/// Initialises particle types (safe to call several times)
 function fx_init() {
     if (global.fx_ready) return;
     global.fx_ready = true;
-
-    global.shader_ok = shader_is_compiled(sh_SlimeColor);
-    if (global.shader_ok) {
-        global.u_hue   = shader_get_uniform(sh_SlimeColor, "u_hue");
-        global.u_flash = shader_get_uniform(sh_SlimeColor, "u_flash");
-    }
 
     // Hit sparks (additive)
     global.pt_spark = part_type_create();
@@ -198,16 +192,15 @@ function fx_shake(_amount) {
 //  Drawing
 // ---------------------------------------------------------------------
 
-/// Draws a sprite with hue rotation and white flash
+/// Draws a sprite with an optional white hit flash.
+/// The flash uses GPU fog (built in), so the game needs no shaders.
+/// _hue is unused (kept so existing calls stay the same).
 function fx_draw_tinted(_spr, _img, _x, _y, _xs, _ys, _hue, _flash, _alpha) {
-    if (global.shader_ok && (_hue != 0 || _flash > 0)) {
-        shader_set(sh_SlimeColor);
-        shader_set_uniform_f(global.u_hue, _hue);
-        shader_set_uniform_f(global.u_flash, clamp(_flash, 0, 1));
-        draw_sprite_ext(_spr, _img, _x, _y, _xs, _ys, 0, c_white, _alpha);
-        shader_reset();
-    } else {
-        draw_sprite_ext(_spr, _img, _x, _y, _xs, _ys, 0, c_white, _alpha);
+    draw_sprite_ext(_spr, _img, _x, _y, _xs, _ys, 0, c_white, _alpha);
+    if (_flash > 0) {
+        gpu_set_fog(true, c_white, 0, 0);
+        draw_sprite_ext(_spr, _img, _x, _y, _xs, _ys, 0, c_white, _alpha * clamp(_flash, 0, 1));
+        gpu_set_fog(false, c_white, 0, 0);
     }
 }
 
