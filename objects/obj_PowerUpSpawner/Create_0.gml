@@ -1,3 +1,3 @@
 /// obj_PowerUpSpawner - Create
-// Lanza power-ups desde el cielo durante la pelea (maximo 2 a la vez)
+// Drops power-ups from the sky during the fight (max 2 at a time)
 spawn_timer = 300;

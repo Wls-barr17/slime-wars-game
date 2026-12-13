@@ -1,7 +1,8 @@
 /// obj_GameManager - Step
 if (needs_init) first_step();
+fx_screenshot_check();
 
-// Temblor de camara
+// Camera shake
 if (global.shake > 0.3) {
     camera_set_view_pos(cam, random_range(-global.shake, global.shake), random_range(-global.shake, global.shake));
     global.shake *= 0.86;
@@ -14,7 +15,7 @@ if (global.hitstop > 0) global.hitstop -= 1;
 timer += 1;
 banner_t += 1;
 
-// Barra de vida "rastro" (baja despacio despues del golpe)
+// "Trail" health bar (drains slowly after a hit)
 for (var i = 0; i < MAX_PLAYERS; i++) {
     var _s = global.slots[i];
     if (is_undefined(_s)) continue;
@@ -25,10 +26,10 @@ for (var i = 0; i < MAX_PLAYERS; i++) {
 
 switch (state) {
     // ===========================================================
-    //  LOBBY: unirse y elegir personaje
+    //  LOBBY: join and choose a character
     // ===========================================================
     case "lobby":
-        // Unirse
+        // Join
         if (keyboard_check_pressed(ord("C"))) try_join("kb1", -1);
         if (keyboard_check_pressed(vk_numpad0) || keyboard_check_pressed(KEY_PERIOD)) try_join("kb2", -1);
         for (var _p = 0; _p < 12; _p++) {
@@ -36,7 +37,7 @@ switch (state) {
                 try_join("pad", _p);
             }
         }
-        // Anadir / quitar bots
+        // Add / remove bots
         if (keyboard_check_pressed(vk_tab)) {
             var _f = free_slot();
             if (_f >= 0) {
@@ -50,7 +51,7 @@ switch (state) {
             }
         }
 
-        // Cada jugador elige personaje y se pone listo
+        // Each player picks a character and gets ready
         var _ins = poll_humans();
         var _start = keyboard_check_pressed(vk_enter) || keyboard_check_pressed(vk_space);
         for (var k = 0; k < MAX_PLAYERS; k++) {
@@ -78,7 +79,7 @@ switch (state) {
         break;
 
     // ===========================================================
-    //  SELECCION DE NIVEL (5 niveles + gira)
+    //  LEVEL SELECT (5 levels + tour)
     // ===========================================================
     case "levelselect":
         var _ins2 = poll_humans();
@@ -93,7 +94,7 @@ switch (state) {
             if (timer > 10 && (_i2.confirm || _i2.start)) _go = true;
             if (_i2.back) _back = true;
         }
-        // Vista previa del nivel seleccionado detras del menu
+        // Preview of the selected level behind the menu
         var _preview = (level_sel == LEVEL_TOUR) ? 0 : level_sel;
         if (_preview != global.level_id) level_build(_preview);
 
@@ -110,7 +111,7 @@ switch (state) {
         break;
 
     // ===========================================================
-    //  CUENTA ATRAS 3-2-1-PELEA
+    //  COUNTDOWN 3-2-1-FIGHT
     // ===========================================================
     case "countdown":
         with (obj_Slime) frozen = true;
@@ -125,7 +126,7 @@ switch (state) {
         break;
 
     // ===========================================================
-    //  PELEA
+    //  FIGHT
     // ===========================================================
     case "fight":
         var _alive = 0;
@@ -145,7 +146,7 @@ switch (state) {
         break;
 
     // ===========================================================
-    //  FIN DE RONDA
+    //  END OF ROUND
     // ===========================================================
     case "roundend":
         if (timer == 1 && round_winner >= 0 && instance_exists(global.slots[round_winner].inst)) {

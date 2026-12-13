@@ -1,12 +1,12 @@
 /// obj_GameManager - Create
-// Controla toda la partida en Room1:
+// Controls the whole match in Room1:
 //   lobby -> levelselect -> countdown -> fight -> roundend -> ... -> Room1End
 
 display_set_gui_size(GAME_W, GAME_H);
 fx_room_start();
 level_setup_layers();
 
-// Camara (para el temblor de pantalla)
+// Camera (for screen shake)
 view_enabled = true;
 view_visible[0] = true;
 view_xport[0] = 0;
@@ -26,12 +26,12 @@ round_winner = -1;
 level_sel = global.level_choice;
 banner_t = 0;
 
-// Las plataformas se construyen en el primer Step (cuando ya existen
-// todas las instancias de la sala, incluidas las plataformas originales)
+// Platforms are built on the first Step (once all the room's instances
+// exist, including the original platforms)
 needs_init = true;
 
 // ---------------------------------------------------------------
-//  Jugadores (slots). Cada slot:
+//  Players (slots). Each slot:
 //  { device, is_cpu, char_id, ready, wins, alive, inst, hp_trail, just_joined }
 // ---------------------------------------------------------------
 if (is_undefined(global.slots)) {
@@ -82,7 +82,7 @@ all_ready = function() {
     return _n >= 2;
 };
 
-/// Lee la entrada de todos los humanos (para menus)
+/// Reads input from all human players (for menus)
 poll_humans = function() {
     var _out = array_create(MAX_PLAYERS, undefined);
     for (var i = 0; i < MAX_PLAYERS; i++) {
@@ -134,14 +134,14 @@ start_round = function() {
 first_step = function() {
     needs_init = false;
     level_build(0);
-    // Revancha directa desde Room1End o desde el menu de pausa
+    // Direct rematch from Room1End or from the pause menu
     if (global.rematch && slot_count() >= 2) {
         global.rematch = false;
         level_sel = global.level_choice;
         start_match();
     } else {
         global.rematch = false;
-        // Al volver al lobby, nadie esta listo salvo los bots
+        // When returning to the lobby, nobody is ready except the bots
         for (var i = 0; i < MAX_PLAYERS; i++) {
             var _s = global.slots[i];
             if (!is_undefined(_s)) { _s.ready = _s.is_cpu; _s.just_joined = false; }
@@ -149,7 +149,7 @@ first_step = function() {
     }
 };
 
-/// HUD de la pelea: tarjeta por jugador con retrato, vida y victorias
+/// Fight HUD: one card per player with portrait, health and wins
 draw_hud = function() {
     var _t = current_time / 1000;
     for (var i = 0; i < MAX_PLAYERS; i++) {
@@ -168,7 +168,7 @@ draw_hud = function() {
 
         draw_panel(_x1, _y1, _x2, _y2, _dead ? make_colour_rgb(40, 40, 40) : merge_colour(_pc, c_black, 0.6), 0.85);
 
-        // Retrato (encogido si esta herido)
+        // Portrait (shrunk when hurt)
         var _shake = (_hp < 0.3 && !_dead) ? sin(_t * 40) * 1.5 : 0;
         var _ps = 0.75 * (0.6 + 0.4 * max(_hp, 0.2));
         fx_draw_tinted(_set.idle, _t * 8, _x1 + 38 + _shake, _y1 + 36, _ps * _set.facing, _ps, _ch.hue, 0, _dead ? 0.35 : 1);
@@ -184,7 +184,7 @@ draw_hud = function() {
             draw_bar(_x1 + 76, _y1 + 38, 150, 14, _hp, _s.hp_trail, _hp > 0.3 ? _ch.color : make_colour_rgb(255, 60, 60));
         }
 
-        // Victorias de ronda
+        // Round wins
         for (var w = 0; w < rounds_to_win; w++) {
             var _wx = _x1 + 246 + (w mod 3) * 16;
             var _wy = _y1 + 22 + (w div 3) * 16;
@@ -196,8 +196,8 @@ draw_hud = function() {
         draw_set_colour(c_white);
     }
 
-    // Nivel actual abajo
+    // Current level at the bottom
     draw_set_halign(fa_center);
     draw_set_valign(fa_middle);
-    draw_text_outlined(GAME_W / 2, GAME_H - 16, global.level_data.name + "  -  RONDA " + string(round_num), 1.2, c_white, c_black, 0.75);
+    draw_text_outlined(GAME_W / 2, GAME_H - 16, global.level_data.name + "  -  ROUND " + string(round_num), 1.2, c_white, c_black, 0.75);
 };

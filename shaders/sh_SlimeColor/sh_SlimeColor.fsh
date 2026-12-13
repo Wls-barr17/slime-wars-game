@@ -1,12 +1,12 @@
 //
-// sh_SlimeColor - gira el tono (hue) del sprite y aplica un flash blanco.
-// Permite tener 4 personajes distintos a partir de los sprites rojo/azul.
+// sh_SlimeColor - rotates the sprite's hue and applies a white flash.
+// Allows 4 different characters from the red/blue sprites.
 //
 varying vec2 v_vTexcoord;
 varying vec4 v_vColour;
 
-uniform float u_hue;    // giro de tono en vueltas (0.0 - 1.0)
-uniform float u_flash;  // 0 = normal, 1 = totalmente blanco
+uniform float u_hue;    // hue rotation in turns (0.0 - 1.0)
+uniform float u_flash;  // 0 = normal, 1 = fully white
 
 vec3 rgb2hsv(vec3 c) {
     vec4 K = vec4(0.0, -1.0 / 3.0, 2.0 / 3.0, -1.0);

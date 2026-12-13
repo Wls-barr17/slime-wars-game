@@ -1,4 +1,4 @@
-/// obj_Results - Create (sala Room1End)
+/// obj_Results - Create (room Room1End)
 display_set_gui_size(GAME_W, GAME_H);
 fx_room_start();
 music_play(Inicio);

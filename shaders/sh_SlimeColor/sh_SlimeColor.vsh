@@ -1,5 +1,5 @@
 //
-// Vertex shader estandar (pass-through)
+// Standard vertex shader (pass-through)
 //
 attribute vec3 in_Position;
 attribute vec4 in_Colour;

@@ -1,16 +1,16 @@
 // =====================================================================
-//  scr_Input - Teclados, mandos y bots (CPU)
+//  scr_Input - Keyboards, gamepads and bots (CPU)
 //
-//  TECLADO 1 : A/D mover, W saltar, S bajar, C golpe, V disparo,
-//              Shift izq. correr, Espacio empezar
-//  TECLADO 2 : Flechas mover/saltar/bajar, Num0 o "." golpe,
-//              Ctrl der. o "-" disparo, Shift der. correr, Enter empezar
-//  MANDO     : Stick/cruceta mover, A saltar, X golpe, B/Y disparo,
-//              gatillos/bumpers correr, Start empezar
+//  KEYBOARD 1 : A/D move, W jump, S drop, C punch, V shoot,
+//               Left Shift sprint, Space start
+//  KEYBOARD 2 : Arrows move/jump/drop, Num0 or "." punch,
+//               Right Ctrl or "-" shoot, Right Shift sprint, Enter start
+//  GAMEPAD    : Stick/D-pad move, A jump, X punch, B/Y shoot,
+//               triggers/bumpers sprint, Start start
 // =====================================================================
 
 #macro KEY_PERIOD 190
-#macro KEY_SLASH  189   // tecla "-" (en teclado espanol esta donde "/" en el ingles)
+#macro KEY_SLASH  189   // "-" key (on a Spanish keyboard it sits where "/" is on an English one)
 
 function input_blank() {
     return {
@@ -29,14 +29,14 @@ function input_device(_type, _pad) {
 function input_device_name(_dev) {
     if (is_undefined(_dev)) return "CPU";
     switch (_dev.type) {
-        case "kb1": return "TECLADO 1";
-        case "kb2": return "TECLADO 2";
-        case "pad": return "MANDO " + string(_dev.pad + 1);
+        case "kb1": return "KEYBOARD 1";
+        case "kb2": return "KEYBOARD 2";
+        case "pad": return "GAMEPAD " + string(_dev.pad + 1);
     }
     return "?";
 }
 
-/// Lee un dispositivo UNA vez por frame y devuelve un struct de entrada.
+/// Reads a device ONCE per frame and returns an input struct.
 function input_poll(_dev) {
     var _in = input_blank();
     if (is_undefined(_dev)) return _in;
@@ -113,9 +113,9 @@ function input_poll(_dev) {
     return _in;
 }
 
-/// true si se pulso cualquier tecla, clic o boton de mando
+/// true if any key, click or gamepad button was pressed
 function input_any_pressed() {
-    if (keyboard_check_pressed(vk_anykey) || mouse_check_button_pressed(mb_any)) return true;
+    if ((keyboard_check_pressed(vk_anykey) && !keyboard_check_pressed(vk_f12)) || mouse_check_button_pressed(mb_any)) return true;
     for (var _p = 0; _p < 12; _p++) {
         if (!gamepad_is_connected(_p)) continue;
         if (gamepad_button_check_pressed(_p, gp_face1) || gamepad_button_check_pressed(_p, gp_face2)
@@ -126,12 +126,12 @@ function input_any_pressed() {
 }
 
 // ---------------------------------------------------------------------
-//  IA sencilla para los bots. Se llama con el id del slime.
+//  Simple AI for the bots. Called with the slime's id.
 // ---------------------------------------------------------------------
 function ai_input(_s) {
     var _in = input_blank();
     with (_s) {
-        // Elegir objetivo: el enemigo vivo mas cercano
+        // Pick a target: the nearest living enemy
         ai.retarget -= 1;
         if (ai.retarget <= 0 || !instance_exists(ai.target)) {
             ai.retarget = 45 + irandom(45);
@@ -151,7 +151,7 @@ function ai_input(_s) {
         var _adx = abs(_dx);
         var _dir = (_dx >= 0) ? 1 : -1;
 
-        // Moverse hacia el objetivo (o girarse si esta cerca)
+        // Move towards the target (or turn around if close)
         if (_adx > 64) {
             if (_dir > 0) _in.right = true; else _in.left = true;
         } else if (_dir != facing) {
@@ -159,13 +159,13 @@ function ai_input(_s) {
         }
         _in.sprint = (_adx > 320);
 
-        // Evitar pozos y lava delante
+        // Avoid pits and lava ahead
         var _ahead_x = x + _dir * 44;
         var _floor_ahead = collision_line(_ahead_x, bbox_bottom, _ahead_x, room_height, obj_PlatformPlaceholder, false, true) != noone
                         || collision_line(_ahead_x, bbox_bottom, _ahead_x, room_height, obj_OneWay, false, true) != noone;
         var _lava_ahead = collision_line(_ahead_x, bbox_bottom, _ahead_x, bbox_bottom + 140, obj_Lava, false, true) != noone;
 
-        // Saltar: objetivo arriba, pared delante, pozo o lava
+        // Jump: target above, wall ahead, pit or lava
         if (grounded) {
             if ((_dy < -60 && random(1) < 0.06)
             ||  place_meeting(x + _dir * 20, y, obj_PlatformPlaceholder)
@@ -179,11 +179,11 @@ function ai_input(_s) {
         }
         if (ai.hold_jump > 0) { ai.hold_jump -= 1; _in.jump_held = true; }
 
-        // Bajar de plataformas si el objetivo esta debajo
+        // Drop through platforms if the target is below
         if (grounded && _dy > 90 && random(1) < 0.03) ai.drop = 12;
         if (ai.drop > 0) { ai.drop -= 1; _in.down = true; }
 
-        // Esquivar disparos
+        // Dodge shots
         var _p = instance_nearest(x, y, obj_Projectile);
         if (_p != noone && _p.owner != id && grounded && abs(_p.y - y) < 40
         &&  sign(x - _p.x) == _p.dir && abs(_p.x - x) < 140 && random(1) < 0.25) {
@@ -191,7 +191,7 @@ function ai_input(_s) {
             ai.hold_jump = 10;
         }
 
-        // Atacar
+        // Attack
         if (_adx < 72 && abs(_dy) < 44 && random(1) < 0.18) _in.punch = true;
         if (_adx > 110 && abs(_dy) < 34 && _dir == facing && random(1) < 0.05) _in.shoot = true;
     }

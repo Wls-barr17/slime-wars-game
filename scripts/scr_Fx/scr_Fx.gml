@@ -1,10 +1,10 @@
 // =====================================================================
-//  scr_Fx - Efectos visuales y sonido
-//  Particulas, temblor de camara, flash de golpe, texto con contorno,
-//  dibujo de slimes con cambio de color (shader) y musica.
+//  scr_Fx - Visual effects and sound
+//  Particles, camera shake, hit flash, outlined text,
+//  colour-shifted slime drawing (shader) and music.
 // =====================================================================
 
-/// Inicializa shader y tipos de particulas (se puede llamar varias veces)
+/// Initialises shader and particle types (safe to call several times)
 function fx_init() {
     if (global.fx_ready) return;
     global.fx_ready = true;
@@ -15,7 +15,7 @@ function fx_init() {
         global.u_flash = shader_get_uniform(sh_SlimeColor, "u_flash");
     }
 
-    // Chispas de golpe (aditivas)
+    // Hit sparks (additive)
     global.pt_spark = part_type_create();
     part_type_shape(global.pt_spark, pt_shape_spark);
     part_type_size(global.pt_spark, 0.15, 0.4, -0.01, 0);
@@ -25,7 +25,7 @@ function fx_init() {
     part_type_alpha2(global.pt_spark, 1, 0);
     part_type_blend(global.pt_spark, true);
 
-    // Gotas de slime con gravedad
+    // Slime droplets with gravity
     global.pt_splat = part_type_create();
     part_type_shape(global.pt_splat, pt_shape_disk);
     part_type_size(global.pt_splat, 0.08, 0.22, -0.002, 0);
@@ -35,7 +35,7 @@ function fx_init() {
     part_type_life(global.pt_splat, 25, 45);
     part_type_alpha3(global.pt_splat, 1, 1, 0);
 
-    // Polvo al saltar / aterrizar
+    // Dust on jump / landing
     global.pt_dust = part_type_create();
     part_type_shape(global.pt_dust, pt_shape_smoke);
     part_type_size(global.pt_dust, 0.12, 0.25, 0.006, 0);
@@ -45,7 +45,7 @@ function fx_init() {
     part_type_life(global.pt_dust, 18, 30);
     part_type_alpha2(global.pt_dust, 0.6, 0);
 
-    // Anillo del doble salto
+    // Double-jump ring
     global.pt_ring = part_type_create();
     part_type_shape(global.pt_ring, pt_shape_ring);
     part_type_size(global.pt_ring, 0.2, 0.2, 0.05, 0);
@@ -53,7 +53,7 @@ function fx_init() {
     part_type_alpha2(global.pt_ring, 0.9, 0);
     part_type_blend(global.pt_ring, true);
 
-    // Estrellas al recoger power-ups
+    // Stars when picking up power-ups
     global.pt_star = part_type_create();
     part_type_shape(global.pt_star, pt_shape_star);
     part_type_size(global.pt_star, 0.15, 0.3, -0.006, 0);
@@ -64,7 +64,7 @@ function fx_init() {
     part_type_alpha2(global.pt_star, 1, 0);
     part_type_blend(global.pt_star, true);
 
-    // Estela de proyectiles
+    // Projectile trail
     global.pt_trail = part_type_create();
     part_type_shape(global.pt_trail, pt_shape_disk);
     part_type_size(global.pt_trail, 0.06, 0.12, -0.005, 0);
@@ -72,7 +72,7 @@ function fx_init() {
     part_type_alpha2(global.pt_trail, 0.8, 0);
     part_type_blend(global.pt_trail, true);
 
-    // Confeti (pantalla de victoria)
+    // Confetti (victory screen)
     global.pt_confetti = part_type_create();
     part_type_shape(global.pt_confetti, pt_shape_square);
     part_type_size(global.pt_confetti, 0.06, 0.12, 0, 0);
@@ -83,8 +83,8 @@ function fx_init() {
     part_type_orientation(global.pt_confetti, 0, 360, 8, 0, false);
     part_type_life(global.pt_confetti, 200, 300);
 
-    // --- Ambiente de cada nivel ---
-    global.pt_amb_firefly = part_type_create();     // Planeta purpura
+    // --- Ambience for each level ---
+    global.pt_amb_firefly = part_type_create();     // Purple planet
     part_type_shape(global.pt_amb_firefly, pt_shape_disk);
     part_type_size(global.pt_amb_firefly, 0.03, 0.07, 0, 0.01);
     part_type_speed(global.pt_amb_firefly, 0.2, 0.6, 0, 0.1);
@@ -94,7 +94,7 @@ function fx_init() {
     part_type_alpha3(global.pt_amb_firefly, 0, 0.9, 0);
     part_type_blend(global.pt_amb_firefly, true);
 
-    global.pt_amb_spore = part_type_create();       // Bosque hongo
+    global.pt_amb_spore = part_type_create();       // Mushroom forest
     part_type_shape(global.pt_amb_spore, pt_shape_disk);
     part_type_size(global.pt_amb_spore, 0.03, 0.08, 0, 0.005);
     part_type_speed(global.pt_amb_spore, 0.3, 0.9, 0, 0);
@@ -104,7 +104,7 @@ function fx_init() {
     part_type_alpha3(global.pt_amb_spore, 0, 0.8, 0);
     part_type_blend(global.pt_amb_spore, true);
 
-    global.pt_amb_sand = part_type_create();        // Desierto
+    global.pt_amb_sand = part_type_create();        // Desert
     part_type_shape(global.pt_amb_sand, pt_shape_pixel);
     part_type_size(global.pt_amb_sand, 1, 2.5, 0, 0);
     part_type_speed(global.pt_amb_sand, 2, 4, 0, 0.3);
@@ -113,7 +113,7 @@ function fx_init() {
     part_type_life(global.pt_amb_sand, 200, 400);
     part_type_alpha3(global.pt_amb_sand, 0, 0.7, 0);
 
-    global.pt_amb_crystal = part_type_create();     // Luna cristal
+    global.pt_amb_crystal = part_type_create();     // Crystal moon
     part_type_shape(global.pt_amb_crystal, pt_shape_flare);
     part_type_size(global.pt_amb_crystal, 0.05, 0.12, 0, 0);
     part_type_speed(global.pt_amb_crystal, 0.3, 0.8, 0, 0);
@@ -124,7 +124,7 @@ function fx_init() {
     part_type_alpha3(global.pt_amb_crystal, 0, 0.8, 0);
     part_type_blend(global.pt_amb_crystal, true);
 
-    global.pt_amb_ember = part_type_create();       // Volcan
+    global.pt_amb_ember = part_type_create();       // Volcano
     part_type_shape(global.pt_amb_ember, pt_shape_disk);
     part_type_size(global.pt_amb_ember, 0.02, 0.06, -0.0002, 0);
     part_type_speed(global.pt_amb_ember, 0.8, 2.2, 0, 0.1);
@@ -135,13 +135,13 @@ function fx_init() {
     part_type_blend(global.pt_amb_ember, true);
 }
 
-/// Crea los sistemas de particulas de la sala actual
+/// Creates the particle systems for the current room
 function fx_room_start() {
     fx_init();
     global.ps_back  = part_system_create();
-    part_system_depth(global.ps_back, 940);       // detras de plataformas
+    part_system_depth(global.ps_back, 940);       // behind platforms
     global.ps_front = part_system_create();
-    part_system_depth(global.ps_front, -50);      // delante de los slimes
+    part_system_depth(global.ps_front, -50);      // in front of the slimes
     global.amb_emitter = part_emitter_create(global.ps_back);
     global.shake   = 0;
     global.hitstop = 0;
@@ -157,13 +157,13 @@ function fx_pause(_paused) {
     if (variable_global_exists("ps_front") && part_system_exists(global.ps_front)) part_system_automatic_update(global.ps_front, !_paused);
 }
 
-/// Particulas de ambiente segun el nivel ("firefly","spore","sand","crystal","ember")
+/// Ambient particles per level ("firefly","spore","sand","crystal","ember")
 function fx_set_ambient(_kind) {
     var _ps = global.ps_back;
     var _em = global.amb_emitter;
     part_particles_clear(_ps);
     var _pt = global.pt_amb_firefly;
-    var _rate = -4;   // negativo = 1 particula cada N frames de media
+    var _rate = -4;   // negative = 1 particle every N frames on average
     switch (_kind) {
         case "spore":   _pt = global.pt_amb_spore;   _rate = -3; part_emitter_region(_ps, _em, 0, GAME_W, GAME_H - 140, GAME_H, ps_shape_rectangle, ps_distr_linear); break;
         case "sand":    _pt = global.pt_amb_sand;    _rate = 2;  part_emitter_region(_ps, _em, GAME_W, GAME_W + 40, 0, GAME_H, ps_shape_rectangle, ps_distr_linear); break;
@@ -179,7 +179,7 @@ function fx_burst(_x, _y, _type, _colour, _count) {
     part_particles_create_colour(global.ps_front, _x, _y, _type, _colour, _count);
 }
 
-/// Golpe: chispas + gotas del color del slime
+/// Hit: sparks + droplets in the slime's colour
 function fx_hit(_x, _y, _colour) {
     fx_burst(_x, _y, global.pt_spark, c_white, 10);
     fx_burst(_x, _y, global.pt_spark, _colour, 8);
@@ -195,10 +195,10 @@ function fx_shake(_amount) {
 }
 
 // ---------------------------------------------------------------------
-//  Dibujo
+//  Drawing
 // ---------------------------------------------------------------------
 
-/// Dibuja un sprite con giro de tono (hue) y flash blanco
+/// Draws a sprite with hue rotation and white flash
 function fx_draw_tinted(_spr, _img, _x, _y, _xs, _ys, _hue, _flash, _alpha) {
     if (global.shader_ok && (_hue != 0 || _flash > 0)) {
         shader_set(sh_SlimeColor);
@@ -211,7 +211,7 @@ function fx_draw_tinted(_spr, _img, _x, _y, _xs, _ys, _hue, _flash, _alpha) {
     }
 }
 
-/// Texto grande con contorno (la fuente por defecto escalada se ve pixel-art)
+/// Large outlined text (the scaled default font looks pixel-art)
 function draw_text_outlined(_x, _y, _str, _scale, _colour, _outline, _alpha) {
     var _old_alpha = draw_get_alpha();
     draw_set_alpha(_alpha * _old_alpha);
@@ -228,7 +228,7 @@ function draw_text_outlined(_x, _y, _str, _scale, _colour, _outline, _alpha) {
     draw_set_colour(c_white);
 }
 
-/// Panel redondeado semitransparente
+/// Semi-transparent rounded panel
 function draw_panel(_x1, _y1, _x2, _y2, _colour, _alpha) {
     var _old = draw_get_alpha();
     draw_set_alpha(_alpha * _old);
@@ -238,7 +238,7 @@ function draw_panel(_x1, _y1, _x2, _y2, _colour, _alpha) {
     draw_set_alpha(_old);
 }
 
-/// Barra con color, fondo y "rastro" del dano reciente
+/// Bar with colour, background and a "trail" of recent damage
 function draw_bar(_x, _y, _w, _h, _value, _trail, _colour) {
     draw_set_colour(make_colour_rgb(20, 14, 30));
     draw_rectangle(_x - 2, _y - 2, _x + _w + 2, _y + _h + 2, false);
@@ -269,4 +269,16 @@ function music_stop() {
     if (global.music != -1) audio_stop_sound(global.music);
     global.music = -1;
     global.music_asset = -1;
+}
+
+// ---------------------------------------------------------------------
+//  Screenshots: F12 saves a PNG to the game's save folder (screenshots/)
+// ---------------------------------------------------------------------
+function fx_screenshot_check() {
+    if (!keyboard_check_pressed(vk_f12)) return;
+    if (!directory_exists("screenshots")) directory_create("screenshots");
+    var _name = "screenshots/slime_wars_" + string(current_year) + "-" + string(current_month) + "-" + string(current_day)
+              + "_" + string(current_hour) + string(current_minute) + string(current_second) + "_" + string(get_timer() mod 1000) + ".png";
+    screen_save(_name);
+    show_debug_message("Screenshot saved: " + _name);
 }

@@ -1,5 +1,5 @@
 /// obj_pause - Draw
-// Antes usaba "pause" (variable inexistente) y el juego se cerraba con error.
+// It used to use "pause" (a non-existent variable) and the game crashed.
 if (global.pause == 1) {
     draw_set_alpha(0.7);
     draw_set_colour(c_black);
@@ -7,7 +7,7 @@ if (global.pause == 1) {
     draw_set_alpha(1);
     draw_set_halign(fa_center);
     draw_set_valign(fa_middle);
-    draw_text_outlined(room_width / 2, room_height - 120, "ESC para continuar", 2, c_white, c_black, 1);
+    draw_text_outlined(room_width / 2, room_height - 120, "ESC to resume", 2, c_white, c_black, 1);
     draw_set_halign(fa_left);
     draw_set_valign(fa_top);
 }

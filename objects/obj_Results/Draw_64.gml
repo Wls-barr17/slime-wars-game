@@ -6,7 +6,7 @@ draw_set_alpha(1);
 draw_set_halign(fa_center);
 draw_set_valign(fa_middle);
 
-// Cartel animado "WINNER!"
+// Animated "WINNER!" sign
 var _pop = min(1, t / 20);
 draw_sprite_ext(spr_GameOver, (t / 6) mod sprite_get_number(spr_GameOver), GAME_W / 2, 120, 1.8 * _pop, 1.8 * _pop, sin(_tt * 2) * 3, c_white, 1);
 
@@ -16,7 +16,7 @@ if (valid) {
     var _set = variable_struct_get(global.sprite_sets, _ch.sprites);
     var _pc  = global.player_colors[winner];
 
-    // Rayos de luz detras del campeon
+    // Light rays behind the champion
     gpu_set_blendmode(bm_add);
     draw_set_alpha(0.25);
     for (var r = 0; r < 12; r++) {
@@ -29,7 +29,7 @@ if (valid) {
     draw_set_alpha(1);
     gpu_set_blendmode(bm_normal);
 
-    // Campeon saltando con corona
+    // Champion bouncing with a crown
     var _b = abs(sin(_tt * 3)) * 30;
     var _sq = 1 + (1 - abs(sin(_tt * 3))) * 0.15;
     fx_draw_tinted(_set.idle, _tt * 8, GAME_W / 2, 380 - _b, 3.2 * _set.facing * _sq, 3.2 / _sq, _ch.hue, 0, 1);
@@ -44,9 +44,9 @@ if (valid) {
     draw_set_colour(c_white);
 
     var _who = (_s.is_cpu ? "CPU" : "P" + string(winner + 1)) + "  " + _ch.name;
-    draw_text_outlined(GAME_W / 2, 490, _who + " ES EL REY DEL PLANETA!", 3, _pc, c_black, min(1, t / 30));
+    draw_text_outlined(GAME_W / 2, 490, _who + " IS KING OF THE PLANET!", 3, _pc, c_black, min(1, t / 30));
 
-    // Marcador final
+    // Final scoreboard
     var _count = 0;
     for (var i = 0; i < MAX_PLAYERS; i++) if (!is_undefined(global.slots[i])) _count += 1;
     var _x = GAME_W / 2 - (_count - 1) * 140;
@@ -59,7 +59,7 @@ if (valid) {
         _x += 280;
     }
 } else {
-    draw_text_outlined(GAME_W / 2, 380, "FIN DE LA PARTIDA", 4, c_white, c_black, 1);
+    draw_text_outlined(GAME_W / 2, 380, "GAME OVER", 4, c_white, c_black, 1);
 }
 
 draw_set_halign(fa_left);
