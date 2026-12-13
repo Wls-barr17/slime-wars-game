@@ -1,5 +1,5 @@
 /// obj_OneWay - Draw
-// Plataforma que se atraviesa desde abajo. Su aspecto depende del nivel.
+// Platform you can pass through from below. Its look depends on the level.
 var L = global.level_data;
 if (is_undefined(L)) exit;
 
@@ -10,7 +10,7 @@ var _w  = _x2 - _x1;
 var _cx = (_x1 + _x2) / 2;
 
 switch (L.theme) {
-    case 1: // Sombrero de hongo con tallo
+    case 1: // Mushroom cap with stem
         draw_set_colour(make_colour_rgb(200, 190, 170));
         draw_rectangle(_cx - 10, _y1 + 10, _cx + 10, 608, false);
         draw_set_colour(make_colour_rgb(150, 140, 125));
@@ -20,11 +20,11 @@ switch (L.theme) {
         for (var i = 0; i < 4; i++) draw_circle(_x1 + 20 + i * (_w - 40) / 3, _y1 + ((i mod 2) * 6), 4, false);
         break;
 
-    case 2: // Tablones de madera del desierto
+    case 2: // Desert wooden planks
         draw_sprite_stretched(spr_DesertFloatingTileset, 0, _x1, _y1 - 2, _w, 30);
         break;
 
-    case 3: // Losa de cristal flotante con brillo
+    case 3: // Floating crystal slab with glow
         draw_set_alpha(0.85);
         draw_rectangle_colour(_x1, _y1, _x2, _y1 + 16, make_colour_rgb(180, 230, 255), make_colour_rgb(180, 230, 255), make_colour_rgb(80, 90, 180), make_colour_rgb(80, 90, 180), false);
         draw_set_alpha(1);
@@ -39,7 +39,7 @@ switch (L.theme) {
         gpu_set_blendmode(bm_normal);
         break;
 
-    default: // Roca volcanica con grietas brillantes (y nivel por defecto)
+    default: // Volcanic rock with glowing cracks (and default level)
         draw_rectangle_colour(_x1, _y1, _x2, _y1 + 16, L.plat_body, L.plat_body, L.plat_dark, L.plat_dark, false);
         draw_set_colour(L.plat_top);
         draw_rectangle(_x1, _y1, _x2, _y1 + 3, false);

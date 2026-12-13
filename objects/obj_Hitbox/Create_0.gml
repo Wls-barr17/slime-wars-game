@@ -1,6 +1,6 @@
 /// obj_Hitbox - Create
-// Caja de golpe invisible que vive unos pocos frames.
-// owner, dir, damage, knock se asignan al crearla.
+// Invisible hit box that lives for a few frames.
+// owner, dir, damage, knock are assigned when it is created.
 owner  = noone;
 dir    = 1;
 damage = 15;

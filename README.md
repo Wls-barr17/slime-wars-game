@@ -1,6 +1,10 @@
 # 🫟 Slime Wars
 
-> **A fast-paced 2-player local arena fighting game built with GameMaker.**
+> **A chaotic 2–4 player local arena fighting game built with GameMaker.**
+
+<p align="center">
+  <img src="docs/intro.gif" alt="Slime Wars intro: four slimes drop into the arena, clash, and the logo appears" width="720">
+</p>
 
 **Slime Wars** is a chaotic local multiplayer fighting game for **2 to 4 players** (keyboard, gamepads or CPU bots). Slimes shrink when they take hits and grow when they grab power-ups. Last slime standing wins the round.
 
@@ -19,10 +23,10 @@ Built with **GameMaker Studio 2**, the project focuses on responsive movement, c
 
 | Slime | Style | Special |
 |---|---|---|
-| **BRASA** | Balanced | Strong fireballs |
-| **ESCARCHA** | Fast | Shots freeze and slow enemies |
-| **MUSGO** | Heavy | 130 HP, brutal punches, huge knockback |
-| **CHISPA** | Agile | Triple jump, rapid fire, low HP |
+| **EMBER** | Balanced | Strong fireballs |
+| **FROST** | Fast | Shots freeze and slow enemies |
+| **MOSS** | Heavy | 130 HP, brutal punches, huge knockback |
+| **SPARK** | Agile | Triple jump, rapid fire, low HP |
 
 ### 🌌 Levels
 
@@ -70,7 +74,7 @@ Built with **GameMaker Studio 2**, the project focuses on responsive movement, c
 | Join / ready | `C` | `Num0` | `A` |
 | Start | `Space` | `Enter` | `Start` |
 
-`TAB` adds a CPU player, `Backspace` removes one, `ESC` pauses.
+`TAB` adds a CPU player, `Backspace` removes one, `ESC` pauses, `F12` saves a screenshot, `Alt+Enter` toggles fullscreen.
 
 ---
 
@@ -137,17 +141,15 @@ Slime Wars uses a simple pixel-art visual style designed around readable and res
 ### Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/slime-wars-game.git
+git clone https://github.com/Wls-barr17/slime-wars-game.git
 cd slime-wars-game 
 ```
-
-## 🚀 How to Run
 
 ### Open the Project
 
 1. Open **GameMaker Studio 2**.
 2. Select **Open Project**.
-3. Open the `Slime-Wars-Game` project.
+3. Open the `slime-wars-game` folder.
 4. Select the `.yyp` project file.
 5. Press **Run** to start the game.
 
@@ -162,9 +164,8 @@ slime-wars-game/
 ├── objects/        # Game objects and entities
 ├── rooms/          # Game arenas and scenes
 ├── scripts/        # Config, input/AI, effects and level data
-├── shaders/        # Slime colour shader (4 characters from 2 sprite sets)
 ├── fonts/          # Game fonts
-└── slime combat 2.yyp   # GameMaker project file
+└── slime wars.yyp       # GameMaker project file
 ```
 
 ## 🛠️ Development
@@ -203,9 +204,17 @@ This project focuses on learning and implementing core **2D game development** c
 
 ## 📸 Screenshots
 
-Gameplay screenshots showcasing the arena, characters, combat, and power-ups will be added here.
+Press **`F12`** while playing to save a screenshot. GameMaker writes it to the game's save folder (on Windows, a `screenshots` folder inside `%LOCALAPPDATA%` under the game's name).
 
-> **Coming soon...**
+The animation at the top of this page is the game's intro cinematic, rendered frame by frame from the same timeline and sprites as `obj_Intro`.
+
+Screenshots go in [`docs/screenshots/`](docs/screenshots/). Gameplay images will be added there soon:
+
+- Intro cinematic
+- Character select lobby
+- Level select
+- A 4-player fight in each of the 5 levels
+- Victory screen
 
 ---
 
@@ -213,12 +222,14 @@ Gameplay screenshots showcasing the arena, characters, combat, and power-ups wil
 
 **Wilson Barr**
 
-*Slime Wars* is a 2-player local arena fighting game developed with **GameMaker Studio 2**.
+*Slime Wars* is a 2–4 player local arena fighting game developed with **GameMaker Studio 2**.
 
 ---
 
 ## 📄 License
 
-This project is intended for **educational and personal use**.
+Copyright © 2026 Wilson Barr.
+
+The source code is licensed under the **[Apache License 2.0](LICENSE)**.
 
 Third-party assets, audio, and other external resources remain subject to their respective licenses and original creators.

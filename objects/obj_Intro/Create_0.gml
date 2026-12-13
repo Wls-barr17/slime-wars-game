@@ -1,7 +1,7 @@
 /// obj_Intro - Create
-// Cinematica de presentacion (estilo juego flash): historia corta,
-// los 4 slimes caen al escenario, chocan, y aparece el logo.
-// Cualquier tecla / clic / boton la salta.
+// Opening cutscene (flash-game style): short story,
+// the 4 slimes drop onto the stage, clash, and the logo appears.
+// Any key / click / button skips it.
 fx_init();
 display_set_gui_size(GAME_W, GAME_H);
 
@@ -12,11 +12,11 @@ flash = 0;
 shake = 0;
 parts = [];
 
-// Estrellas del fondo
+// Background stars
 stars = [];
 for (var i = 0; i < 160; i++) array_push(stars, [random(GAME_W), random(GAME_H), random_range(1, 3), random(360)]);
 
-// Los 4 slimes protagonistas
+// The 4 main slimes
 slimes = [];
 for (var j = 0; j < 4; j++) {
     array_push(slimes, {
@@ -25,7 +25,7 @@ for (var j = 0; j < 4; j++) {
     });
 }
 
-/// Explosion de particulas (coordenadas de pantalla)
+/// Particle burst (screen coordinates)
 burst = function(_x, _y, _col, _n, _spd) {
     for (var k = 0; k < _n; k++) {
         var _a = random(360);
@@ -35,7 +35,7 @@ burst = function(_x, _y, _col, _n, _spd) {
     }
 };
 
-/// Texto con efecto maquina de escribir
+/// Text with typewriter effect
 typewriter = function(_str, _start, _x, _y, _scale, _col) {
     var _n = clamp(floor((t - _start) / 2), 0, string_length(_str));
     if (_n <= 0) return;

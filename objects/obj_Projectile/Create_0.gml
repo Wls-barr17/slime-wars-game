@@ -1,5 +1,5 @@
 /// obj_Projectile - Create
-// owner, dir, spd, damage, effect, spr, hue, colour se asignan al crearla
+// owner, dir, spd, damage, effect, spr, hue, colour are assigned on creation
 owner  = noone;
 dir    = 1;
 spd    = 9;

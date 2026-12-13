@@ -1,7 +1,7 @@
 /// obj_PowerUp - Step
 if (global.hitstop > 0) exit;
 
-// Cae despacio hasta posarse sobre una plataforma
+// Falls slowly until it lands on a platform
 if (!landed) {
     vsp = min(vsp + 0.12, 3);
     if (place_meeting(x, y + vsp, obj_PlatformPlaceholder) || (place_meeting(x, y + vsp, obj_OneWay) && !place_meeting(x, y, obj_OneWay))) {
@@ -21,7 +21,7 @@ if (life <= 0) {
     exit;
 }
 
-// Recoger
+// Pick up
 var _s = instance_place(x, y, obj_Slime);
 if (_s != noone) {
     with (_s) {

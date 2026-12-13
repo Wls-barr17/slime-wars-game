@@ -2,11 +2,11 @@
 if (global.hitstop > 0) exit;
 if (!instance_exists(owner)) { instance_destroy(); exit; }
 
-// Sigue al dueno
+// Follow the owner
 x = owner.x + dir * 34 * owner.scale;
 y = owner.y;
 
-// Cada slime solo puede recibir este golpe UNA vez
+// Each slime can only be hit by this ONCE
 var _list = ds_list_create();
 var _n = instance_place_list(x, y, obj_Slime, _list, false);
 for (var i = 0; i < _n; i++) {

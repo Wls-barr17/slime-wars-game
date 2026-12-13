@@ -3,7 +3,7 @@ t += 1;
 flash = max(0, flash - 0.05);
 shake *= 0.85;
 
-// Saltar la intro
+// Skip the intro
 if (!fading && t > 10 && input_any_pressed()) fading = true;
 if (!fading && t > 1500) fading = true;
 if (fading) {
@@ -16,21 +16,21 @@ if (fading) {
 }
 
 var _ground = 560;
-var _clash = 620;   // momento del choque
+var _clash = 620;   // moment of the clash
 
 for (var i = 0; i < 4; i++) {
     var s = slimes[i];
     if (!s.active && t >= s.drop_at) { s.active = true; s.y = -80; s.vy = 4; }
     if (!s.active) continue;
 
-    // Escena del choque: todos saltan al centro
+    // Clash scene: everyone jumps to the centre
     if (t == 540) { s.vy = -11; s.vx = (GAME_W / 2 - s.x) / 80; s.landed = false; }
     if (t == _clash) {
         s.vx = (s.x < GAME_W / 2 ? -1 : 1) * random_range(6, 9);
         s.vy = -9;
         s.landed = false;
     }
-    // Volver a su sitio para el logo
+    // Return to their spot for the logo
     if (t > 700 && s.landed) s.x = lerp(s.x, s.home, 0.06);
 
     if (!s.landed) {
@@ -47,14 +47,14 @@ for (var i = 0; i < 4; i++) {
             burst(s.x, _ground + 20, c_white, 8, 3);
         }
     } else if (t > 760) {
-        // Botecitos alegres bajo el logo
+        // Happy little hops under the logo
         if ((t + i * 15) mod 60 == 0) { s.vy = -6; s.landed = false; }
     }
     s.sq = lerp(s.sq, 1, 0.15);
     s.label = (s.landed || s.label > 0) ? min(1, s.label + 0.08) : 0;
 }
 
-// Choque central
+// Central clash
 if (t == _clash) {
     flash = 1;
     shake = 18;
@@ -64,7 +64,7 @@ if (t == _clash) {
 }
 if (t == 540) sfx(LanzamientoAtack, 0);
 
-// Particulas
+// Particles
 for (var p = array_length(parts) - 1; p >= 0; p--) {
     var q = parts[p];
     q.x += q.vx;

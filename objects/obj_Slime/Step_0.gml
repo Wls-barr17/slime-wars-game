@@ -1,6 +1,6 @@
 /// obj_Slime - Step
 
-// Pausa de impacto (hitstop): todo se congela unos frames
+// Hit pause (hitstop): everything freezes for a few frames
 if (global.hitstop > 0) {
     image_speed = 0;
     exit;
@@ -8,7 +8,7 @@ if (global.hitstop > 0) {
 image_speed = 1;
 
 // ---------------------------------------------------------------
-//  Entrada
+//  Input
 // ---------------------------------------------------------------
 if (frozen) {
     input = input_blank();
@@ -19,7 +19,7 @@ if (frozen) {
 }
 
 // ---------------------------------------------------------------
-//  Temporizadores
+//  Timers
 // ---------------------------------------------------------------
 if (iframes > 0)  iframes -= 1;
 if (punch_cd > 0) punch_cd -= 1;
@@ -29,7 +29,7 @@ squash_x = lerp(squash_x, 1, 0.18);
 squash_y = lerp(squash_y, 1, 0.18);
 
 // ---------------------------------------------------------------
-//  Movimiento horizontal
+//  Horizontal movement
 // ---------------------------------------------------------------
 var _grav = 0.45 * global.level_data.gravity;
 var _spd  = input.sprint ? stats.sprint : stats.walk;
@@ -50,7 +50,7 @@ if (stun > 0) {
 }
 
 // ---------------------------------------------------------------
-//  Salto (con "coyote time", buffer y doble/triple salto)
+//  Jump (with "coyote time", buffer and double/triple jump)
 // ---------------------------------------------------------------
 if (grounded) coyote = 6; else coyote -= 1;
 if (input.jump) jump_buffer = 7; else jump_buffer -= 1;
@@ -73,17 +73,17 @@ if (jump_buffer > 0 && stun <= 0) {
         fx_burst(x, bbox_bottom, global.pt_ring, ccolor, 1);
     }
 }
-// Salto variable: soltar el boton corta el salto
+// Variable jump: releasing the button cuts the jump short
 if (vsp < -2 && !input.jump_held) vsp += _grav * 1.2;
 
 vsp = min(vsp + _grav, 13);
 
 // ---------------------------------------------------------------
-//  Colisiones
+//  Collisions
 // ---------------------------------------------------------------
 unstick();
 
-// Horizontal contra bloques solidos
+// Horizontal against solid blocks
 if (place_meeting(x + hsp, y, obj_PlatformPlaceholder)) {
     var _s = sign(hsp);
     var _i = 0;
@@ -92,7 +92,7 @@ if (place_meeting(x + hsp, y, obj_PlatformPlaceholder)) {
 }
 x += hsp;
 
-// Vertical contra bloques solidos
+// Vertical against solid blocks
 var _landed = false;
 if (place_meeting(x, y + vsp, obj_PlatformPlaceholder)) {
     var _s2 = sign(vsp);
@@ -101,7 +101,7 @@ if (place_meeting(x, y + vsp, obj_PlatformPlaceholder)) {
     if (vsp > 0) _landed = true;
     vsp = 0;
 } else if (vsp > 0 && !input.down) {
-    // Plataformas de un solo sentido: solo frenan al caer desde arriba
+    // One-way platforms: only stop you when falling from above
     var _ow = instance_place(x, y + vsp, obj_OneWay);
     if (_ow != noone && bbox_bottom < _ow.bbox_top) {
         y += (_ow.bbox_top - 1) - bbox_bottom;
@@ -113,7 +113,7 @@ if (place_meeting(x, y + vsp, obj_PlatformPlaceholder)) {
 }
 y += vsp;
 
-// ?Esta en el suelo?
+// Is it on the ground?
 grounded = place_meeting(x, y + 1, obj_PlatformPlaceholder);
 if (!grounded && !input.down) {
     var _ow2 = instance_place(x, y + 1, obj_OneWay);
@@ -128,10 +128,10 @@ if (grounded && !was_grounded) {
 }
 was_grounded = grounded;
 
-// Bordes de la sala
+// Room edges
 x = clamp(x, 24, room_width - 24);
 
-// Empuje suave entre jugadores (sin quedarse trabados)
+// Soft push between players (so they don't get stuck)
 with (obj_Slime) {
     if (id == other.id) continue;
     if (place_meeting(x, y, other.id)) {
@@ -142,7 +142,7 @@ with (obj_Slime) {
 }
 
 // ---------------------------------------------------------------
-//  Peligros: lava y caida al vacio
+//  Hazards: lava and falling into the void
 // ---------------------------------------------------------------
 if (place_meeting(x, y, obj_Lava)) {
     if (iframes <= 0) {
@@ -165,7 +165,7 @@ if (bbox_top > room_height + 32) {
 }
 
 // ---------------------------------------------------------------
-//  Ataques
+//  Attacks
 // ---------------------------------------------------------------
 if (stun <= 0) {
     if (input.punch && punch_cd <= 0) {
@@ -199,13 +199,13 @@ if (stun <= 0) {
         _pr.spr    = set.ball;
         _pr.hue    = hue;
         _pr.colour = ccolor;
-        hsp -= facing * 1.5;   // pequeno retroceso
+        hsp -= facing * 1.5;   // small recoil
         sfx(LanzamientoAtack, 0.15);
     }
 }
 
 // ---------------------------------------------------------------
-//  Animacion
+//  Animation
 // ---------------------------------------------------------------
 var _spr = set.idle;
 if (action_timer > 0) {

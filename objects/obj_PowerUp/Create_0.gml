@@ -1,7 +1,7 @@
 /// obj_PowerUp - Create
-// Gema que cae del cielo. Recogerla cura y hace crecer al slime.
+// Gem that falls from the sky. Picking it up heals and grows the slime.
 vsp = 0;
 landed = false;
-life = 900;          // 15 segundos
+life = 900;          // 15 seconds
 heal = 25;
 bob = random(360);

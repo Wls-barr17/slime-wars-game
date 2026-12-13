@@ -1,9 +1,9 @@
 /// obj_pause - Escape
 if (!global.pause) {
-    // En los menus de la partida ESC no pausa
+    // In the match menus ESC does not pause
     if (instance_exists(obj_GameManager)) {
         var _st = obj_GameManager.state;
-        if (_st == "levelselect") exit;     // el GameManager vuelve al lobby
+        if (_st == "levelselect") exit;     // the GameManager goes back to the lobby
         if (_st == "lobby") {
             global.rematch = false;
             room_goto(RoomStart);

@@ -1,5 +1,5 @@
 /// obj_Lava - Draw
-// Lava animada con olas y brillo
+// Animated lava with waves and glow
 var _x1 = bbox_left;
 var _y1 = bbox_top;
 var _x2 = bbox_right;
@@ -19,5 +19,5 @@ draw_set_alpha(1);
 gpu_set_blendmode(bm_normal);
 draw_set_colour(c_white);
 
-// Burbujas
+// Bubbles
 if (random(1) < 0.08) fx_burst(random_range(_x1, _x2), _y1 + 6, global.pt_amb_ember, c_white, 2);

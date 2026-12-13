@@ -1,5 +1,5 @@
 /// obj_Projectile - Draw
-// Halo brillante + bola con el color del personaje
+// Glowing halo + ball in the character's colour
 gpu_set_blendmode(bm_add);
 draw_set_alpha(0.55);
 draw_circle_colour(x, y, 18, colour, c_black, false);

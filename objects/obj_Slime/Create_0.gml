@@ -1,6 +1,6 @@
 /// obj_Slime - Create
-// Variables que llegan desde obj_GameManager al crear la instancia:
-//   slot (0-3), char_id (0-3), device (struct o undefined), is_cpu (bool)
+// Variables passed in from obj_GameManager when the instance is created:
+//   slot (0-3), char_id (0-3), device (struct or undefined), is_cpu (bool)
 
 stats = global.characters[char_id];
 set   = variable_struct_get(global.sprite_sets, stats.sprites);
@@ -26,23 +26,23 @@ action_timer = 0;
 action_sprite = -1;
 
 stun = 0;
-iframes = 60;          // pequena invulnerabilidad al aparecer
+iframes = 60;          // brief invulnerability on spawn
 flash = 0;
 slow_timer = 0;
 squash_x = 1;
 squash_y = 1;
 last_hitbox = noone;
 
-frozen = true;         // el GameManager lo libera al decir "PELEA!"
+frozen = true;         // the GameManager releases it when it says "FIGHT!"
 input = input_blank();
 ai = { target: noone, retarget: 0, hold_jump: 0, drop: 0 };
 
-// Mascara fija: cambiar de animacion no cambia la colision
+// Fixed mask: changing animation does not change collision
 mask_index   = spr_RedSlimeIdle;
 sprite_index = set.idle;
 image_speed  = 1;
 
-/// Tamano segun la vida: el slime encoge al recibir dano
+/// Size based on health: the slime shrinks when taking damage
 scale = 1;
 update_scale = function() {
     scale = 0.4 + 0.6 * clamp(hp / 100, 0, 1.4);
@@ -51,7 +51,7 @@ update_scale = function() {
 };
 update_scale();
 
-/// Recibir dano. Devuelve true si el golpe entro.
+/// Take damage. Returns true if the hit landed.
 take_damage = function(_amount, _dir, _knock, _effect) {
     if (iframes > 0 || hp <= 0) return false;
     hp -= _amount;
@@ -78,7 +78,7 @@ take_damage = function(_amount, _dir, _knock, _effect) {
     return true;
 };
 
-/// K.O.: explosion de slime y fuera de la ronda
+/// K.O.: slime explosion and out of the round
 knock_out = function() {
     hp = 0;
     var _sl = global.slots[slot];
@@ -95,7 +95,7 @@ knock_out = function() {
     instance_destroy();
 };
 
-/// Si crecio dentro de una pared, empujarlo fuera
+/// If it grew inside a wall, push it out
 unstick = function() {
     if (!place_meeting(x, y, obj_PlatformPlaceholder)) return;
     for (var _i = 1; _i <= 48; _i++) {
@@ -105,7 +105,7 @@ unstick = function() {
     }
 };
 
-/// Volver a aparecer tras caer al vacio
+/// Respawn after falling into the void
 respawn_from_fall = function() {
     var _sp = global.level_data.spawns[irandom(array_length(global.level_data.spawns) - 1)];
     x = _sp[0];

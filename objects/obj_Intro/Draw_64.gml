@@ -4,7 +4,7 @@ var _sy = random_range(-shake, shake);
 var _tt = current_time / 1000;
 var _ground = 560;
 
-// Segunda mitad del fundido: ya no se dibuja la intro, se descubre el menu
+// Second half of the fade: the intro is no longer drawn, the menu is revealed
 if (fading && fade >= 0.5) {
     draw_set_alpha(1 - (fade - 0.5) * 2);
     draw_set_colour(c_black);
@@ -14,7 +14,7 @@ if (fading && fade >= 0.5) {
     exit;
 }
 
-// Fondo: degradado espacial + estrellas
+// Background: space gradient + stars
 draw_rectangle_colour(0, 0, GAME_W, GAME_H, make_colour_rgb(8, 4, 24), make_colour_rgb(8, 4, 24), make_colour_rgb(50, 20, 80), make_colour_rgb(50, 20, 80), false);
 draw_set_colour(c_white);
 for (var i = 0; i < array_length(stars); i++) {
@@ -24,14 +24,14 @@ for (var i = 0; i < array_length(stars); i++) {
 }
 draw_set_alpha(1);
 
-// Planeta que sube
+// Rising planet
 var _py = lerp(GAME_H + 50, 120, clamp(t / 200, 0, 1));
 gpu_set_blendmode(bm_add);
 draw_circle_colour(GAME_W / 2 + _sx, _py + 240 + _sy, 330, make_colour_rgb(60, 20, 90), c_black, false);
 gpu_set_blendmode(bm_normal);
 draw_sprite_ext(Planet, 0, GAME_W / 2 - 240 + _sx, _py + _sy, 3, 3, 0, c_white, 1);
 
-// Suelo
+// Ground
 draw_rectangle_colour(0, _ground + 28 + _sy, GAME_W, GAME_H, make_colour_rgb(60, 30, 90), make_colour_rgb(60, 30, 90), make_colour_rgb(20, 10, 30), make_colour_rgb(20, 10, 30), false);
 draw_set_colour(make_colour_rgb(170, 90, 220));
 draw_rectangle(0, _ground + 28 + _sy, GAME_W, _ground + 34 + _sy, false);
@@ -40,12 +40,12 @@ draw_set_colour(c_white);
 draw_set_halign(fa_center);
 draw_set_valign(fa_middle);
 
-// Textos de la historia
-if (t < 230) typewriter("En un planeta muy, muy lejano...", 40, GAME_W / 2, 470, 2.4, c_white);
-if (t >= 230 && t < 540) typewriter("...cuatro slimes despertaron con un solo deseo:", 230, GAME_W / 2, 90, 2.2, c_white);
+// Story texts
+if (t < 230) typewriter("On a planet far, far away...", 40, GAME_W / 2, 470, 2.4, c_white);
+if (t >= 230 && t < 540) typewriter("...four slimes awoke with a single wish:", 230, GAME_W / 2, 90, 2.2, c_white);
 if (t >= 540 && t < 720) {
     var _k = clamp((t - 540) / 20, 0, 1);
-    draw_text_outlined(GAME_W / 2 + _sx, 110 + _sy, "SER EL REY DEL PLANETA!", 3 + (1 - _k) * 4, make_colour_rgb(255, 220, 80), make_colour_rgb(120, 20, 20), _k);
+    draw_text_outlined(GAME_W / 2 + _sx, 110 + _sy, "TO BE KING OF THE PLANET!", 3 + (1 - _k) * 4, make_colour_rgb(255, 220, 80), make_colour_rgb(120, 20, 20), _k);
 }
 
 // Slimes
@@ -58,7 +58,7 @@ for (var j = 0; j < 4; j++) {
     var _spr = s.landed ? _set.idle : (s.vy < 0 ? _set.jump_up : _set.jump_down);
     var _ys = 2 * s.sq;
     var _xs = 2 * (2 - s.sq) * _face * _set.facing;
-    // sombra
+    // shadow
     draw_set_alpha(0.35);
     draw_set_colour(c_black);
     draw_ellipse(s.x - 40 + _sx, _ground + 22 + _sy, s.x + 40 + _sx, _ground + 34 + _sy, false);
@@ -70,7 +70,7 @@ for (var j = 0; j < 4; j++) {
     }
 }
 
-// Particulas
+// Particles
 for (var p = 0; p < array_length(parts); p++) {
     var q = parts[p];
     draw_set_alpha(clamp(q.life / 30, 0, 1));
@@ -80,12 +80,12 @@ for (var p = 0; p < array_length(parts); p++) {
 draw_set_alpha(1);
 draw_set_colour(c_white);
 
-// Logo final: las letras caen una a una
+// Final logo: the letters drop one by one
 if (t >= 700) {
     var _title = "SLIME WARS";
     var _n = string_length(_title);
     var _scale = 9;
-    var _cw = 8 * _scale;
+    var _cw = 10 * _scale;   // wide spacing so letters like W and M do not overlap
     var _x0 = GAME_W / 2 - (_n - 1) * _cw / 2;
     for (var c = 1; c <= _n; c++) {
         var _lt = t - 700 - c * 6;
@@ -98,16 +98,16 @@ if (t >= 700) {
     }
     if (t > 790) {
         var _a = clamp((t - 790) / 30, 0, 1);
-        draw_text_outlined(GAME_W / 2, 290, "BATALLA DE SLIMES  -  DE 1 A 4 JUGADORES", 2, c_white, c_black, _a);
+        draw_text_outlined(GAME_W / 2, 290, "SLIME BATTLE  -  1 TO 4 PLAYERS", 2, c_white, c_black, _a);
     }
     if (t > 840) {
-        draw_text_outlined(GAME_W / 2, 660, "PULSA CUALQUIER TECLA", 2.2, make_colour_rgb(255, 230, 120), c_black, 0.5 + 0.5 * abs(sin(_tt * 4)));
+        draw_text_outlined(GAME_W / 2, 660, "PRESS ANY KEY", 2.2, make_colour_rgb(255, 230, 120), c_black, 0.5 + 0.5 * abs(sin(_tt * 4)));
     }
 }
 
-if (t < 700) draw_text_outlined(GAME_W - 120, GAME_H - 24, "Saltar: cualquier tecla", 1.1, c_ltgray, c_black, 0.7);
+if (t < 700) draw_text_outlined(GAME_W - 120, GAME_H - 24, "Skip: any key", 1.1, c_ltgray, c_black, 0.7);
 
-// Flash blanco del choque y fundido de salida
+// White flash from the clash and fade out
 if (flash > 0) {
     draw_set_alpha(flash);
     draw_set_colour(c_white);
@@ -118,7 +118,7 @@ if (fading) {
     draw_set_colour(c_black);
     draw_rectangle(0, 0, GAME_W, GAME_H, false);
 }
-// Fundido de entrada
+// Fade in
 if (t < 30) {
     draw_set_alpha(1 - t / 30);
     draw_set_colour(c_black);

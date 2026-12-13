@@ -1,19 +1,19 @@
 // =====================================================================
-//  scr_Levels - Los 5 niveles de Slime Wars
+//  scr_Levels - The 5 levels of Slime Wars
 //
-//  Cada nivel es un struct con:
-//    solids  : [x, y, ancho, alto]  bloques solidos
-//    oneways : [x, y, ancho]        plataformas que se atraviesan desde abajo
-//    lava    : [x, y, ancho, alto]  zonas que queman
-//    spawns  : 4 puntos [x, y] de aparicion
-//  El nivel 1 usa el arte original de la sala Room1 (tiles);
-//  los otros dibujan su fondo y plataformas por codigo.
+//  Each level is a struct with:
+//    solids  : [x, y, width, height]  solid blocks
+//    oneways : [x, y, width]          platforms you can pass through from below
+//    lava    : [x, y, width, height]  areas that burn
+//    spawns  : 4 spawn points [x, y]
+//  Level 1 uses the original art of room Room1 (tiles);
+//  the others draw their background and platforms in code.
 // =====================================================================
 
 function level_get(_i) {
     switch (_i) {
         case 0: return {
-            name: "PLANETA PURPURA", subtitle: "Donde empezo la guerra",
+            name: "PURPLE PLANET", subtitle: "Where the war began",
             tiles: true, theme: 0, gravity: 1, ambient: "firefly",
             sky_top: make_colour_rgb(26, 16, 51), sky_bottom: make_colour_rgb(70, 38, 110),
             plat_top: make_colour_rgb(170, 90, 220), plat_body: make_colour_rgb(50, 30, 80), plat_dark: make_colour_rgb(25, 15, 40),
@@ -29,7 +29,7 @@ function level_get(_i) {
         };
 
         case 1: return {
-            name: "BOSQUE HONGO", subtitle: "Esporas que brillan en la oscuridad",
+            name: "MUSHROOM FOREST", subtitle: "Spores that glow in the dark",
             tiles: false, theme: 1, gravity: 1, ambient: "spore",
             sky_top: make_colour_rgb(8, 26, 36), sky_bottom: make_colour_rgb(30, 74, 60),
             plat_top: make_colour_rgb(120, 220, 110), plat_body: make_colour_rgb(58, 44, 52), plat_dark: make_colour_rgb(30, 22, 30),
@@ -40,7 +40,7 @@ function level_get(_i) {
         };
 
         case 2: return {
-            name: "DESIERTO DE HUESOS", subtitle: "Aqui yacen los slimes de antes",
+            name: "BONE DESERT", subtitle: "Here lie the slimes of old",
             tiles: false, theme: 2, gravity: 1, ambient: "sand",
             sky_top: make_colour_rgb(43, 22, 56), sky_bottom: make_colour_rgb(224, 112, 58),
             plat_top: make_colour_rgb(240, 190, 110), plat_body: make_colour_rgb(200, 140, 75), plat_dark: make_colour_rgb(130, 85, 45),
@@ -51,7 +51,7 @@ function level_get(_i) {
         };
 
         case 3: return {
-            name: "LUNA CRISTAL", subtitle: "Baja gravedad. Cuidado con el abismo",
+            name: "CRYSTAL MOON", subtitle: "Low gravity. Mind the abyss",
             tiles: false, theme: 3, gravity: 0.7, ambient: "crystal",
             sky_top: make_colour_rgb(5, 6, 26), sky_bottom: make_colour_rgb(26, 42, 90),
             plat_top: make_colour_rgb(160, 220, 255), plat_body: make_colour_rgb(60, 64, 122), plat_dark: make_colour_rgb(30, 32, 70),
@@ -62,7 +62,7 @@ function level_get(_i) {
         };
 
         case 4: return {
-            name: "NUCLEO VOLCANICO", subtitle: "No toques la lava",
+            name: "VOLCANIC CORE", subtitle: "Don't touch the lava",
             tiles: false, theme: 4, gravity: 1, ambient: "ember",
             sky_top: make_colour_rgb(26, 5, 5), sky_bottom: make_colour_rgb(100, 22, 10),
             plat_top: make_colour_rgb(255, 110, 30), plat_body: make_colour_rgb(48, 30, 30), plat_dark: make_colour_rgb(20, 10, 10),
@@ -75,7 +75,7 @@ function level_get(_i) {
     return level_get(0);
 }
 
-/// Crea capas de dibujo del nivel (llamar al inicio de la sala de juego)
+/// Creates the level's draw layers (call at the start of the game room)
 function level_setup_layers() {
     global.layer_bg    = layer_create(950, "LevelBG");
     global.layer_geo   = layer_create(350, "LevelGeo");
@@ -84,7 +84,7 @@ function level_setup_layers() {
     layer_script_begin(global.layer_decor, level_draw_decor);
 }
 
-/// Muestra u oculta las capas de tiles/fondo hechas a mano en la sala
+/// Shows or hides the hand-made tile/background layers in the room
 function level_set_room_art_visible(_vis) {
     var _layers = layer_get_all();
     for (var i = 0; i < array_length(_layers); i++) {
@@ -96,13 +96,13 @@ function level_set_room_art_visible(_vis) {
     }
 }
 
-/// Construye la geometria del nivel _i
+/// Builds the geometry of level _i
 function level_build(_i) {
     var L = level_get(_i);
     global.level_id   = _i;
     global.level_data = L;
 
-    with (obj_PlatformPlaceholder) instance_destroy();   // incluye obj_Solid (hijo)
+    with (obj_PlatformPlaceholder) instance_destroy();   // includes obj_Solid (child)
     with (obj_OneWay) instance_destroy();
     with (obj_Lava) instance_destroy();
 
@@ -128,7 +128,7 @@ function level_build(_i) {
         _o.image_yscale = r[3] / 32;
     }
 
-    // Estrellas fijas del fondo (posiciones aleatorias pero estables)
+    // Fixed background stars (random but stable positions)
     var _seed = random_get_seed();
     random_set_seed(1234 + _i);
     global.bg_stars = [];
@@ -141,7 +141,7 @@ function level_build(_i) {
 }
 
 // ---------------------------------------------------------------------
-//  Dibujo del fondo (layer script, se ejecuta en cada evento de dibujo)
+//  Background drawing (layer script, runs on every draw event)
 // ---------------------------------------------------------------------
 function level_draw_background() {
     if (event_type != ev_draw || event_number != 0) return;
@@ -151,11 +151,11 @@ function level_draw_background() {
     var _t = current_time / 1000;
     var i, s;
 
-    // Degradado del cielo (con margen por el temblor de camara)
+    // Sky gradient (with margin for camera shake)
     draw_rectangle_colour(-64, -64, GAME_W + 64, GAME_H + 64, L.sky_top, L.sky_top, L.sky_bottom, L.sky_bottom, false);
 
     switch (L.theme) {
-        case 1: // ---------------- BOSQUE HONGO ----------------
+        case 1: // ---------------- MUSHROOM FOREST ----------------
             level_draw_stars(0.5);
             draw_sprite_ext(Planet, 0, 1010 - 104, 150 - 104, 1.3, 1.3, 0, make_colour_rgb(170, 255, 200), 0.55);
             gpu_set_blendmode(bm_add);
@@ -163,7 +163,7 @@ function level_draw_background() {
             gpu_set_blendmode(bm_normal);
             draw_sprite_ext(backgroundspace1, 0, -20 + sin(_t * 0.2) * 10, 300, 1.05, 1.2, 0, make_colour_rgb(20, 70, 60), 1);
             draw_sprite_ext(backgroundspace3, 0, -10 - sin(_t * 0.25) * 14, 380, 1.03, 1.1, 0, make_colour_rgb(12, 40, 38), 1);
-            // Hongos gigantes al fondo
+            // Giant mushrooms in the background
             for (i = 0; i < 6; i++) {
                 var _hx = 60 + i * 240 + (i mod 2) * 60;
                 var _hs = 2.2 + (i mod 3) * 0.6;
@@ -171,14 +171,14 @@ function level_draw_background() {
             }
             break;
 
-        case 2: // ---------------- DESIERTO DE HUESOS ----------------
+        case 2: // ---------------- BONE DESERT ----------------
             level_draw_stars(0.25);
-            // Sol con brillo
+            // Sun with glow
             gpu_set_blendmode(bm_add);
             draw_circle_colour(880, 330, 260, make_colour_rgb(90, 40, 10), c_black, false);
             gpu_set_blendmode(bm_normal);
             draw_circle_colour(880, 330, 110, make_colour_rgb(255, 230, 160), make_colour_rgb(255, 140, 60), false);
-            // Franjas del sol poniente
+            // Stripes of the setting sun
             draw_set_colour(L.sky_bottom);
             for (i = 0; i < 5; i++) draw_rectangle(760, 340 + i * 18, 1000, 340 + i * 18 + 4 + i, false);
             draw_set_colour(c_white);
@@ -186,12 +186,12 @@ function level_draw_background() {
             draw_sprite_ext(spr_BackgroundBones, 0, -40 + sin(_t * 0.15) * 8, 470, 3.4, 2.0, 0, make_colour_rgb(180, 110, 80), 1);
             break;
 
-        case 3: // ---------------- LUNA CRISTAL ----------------
+        case 3: // ---------------- CRYSTAL MOON ----------------
             level_draw_stars(1);
             draw_sprite_ext(Planet, 0, 300 - 208, 230 - 208, 2.6, 2.6, 0, c_white, 0.9);
             draw_sprite_ext(Mane_Stor, 0, 1050, 120, 1.6, 1.6, 0, c_white, 1);
             draw_sprite_ext(Mane_liten, 0, 1160 + sin(_t * 0.3) * 30, 230, 1.2, 1.2, 0, c_white, 1);
-            // Estrella fugaz cada ~6 segundos
+            // Shooting star every ~6 seconds
             var _ph = (_t mod 6) / 6;
             if (_ph < 0.3) {
                 var _k = _ph / 0.3;
@@ -201,8 +201,8 @@ function level_draw_background() {
             draw_sprite_ext(backgroundspace3, 0, -10, 470, 1.03, 1.0, 0, make_colour_rgb(40, 50, 110), 1);
             break;
 
-        case 4: // ---------------- NUCLEO VOLCANICO ----------------
-            // Volcanes al fondo
+        case 4: // ---------------- VOLCANIC CORE ----------------
+            // Volcanoes in the background
             draw_set_colour(make_colour_rgb(40, 10, 10));
             draw_triangle(-100, 620, 260, 220, 620, 620, false);
             draw_triangle(700, 620, 1060, 180, 1420, 620, false);
@@ -210,7 +210,7 @@ function level_draw_background() {
             draw_triangle(230, 232, 290, 232, 260, 220, false);
             draw_triangle(1030, 192, 1090, 192, 1060, 180, false);
             draw_set_colour(c_white);
-            // Humo/brillo pulsante
+            // Pulsing smoke/glow
             gpu_set_blendmode(bm_add);
             var _pulse = 0.6 + sin(_t * 2) * 0.2;
             draw_set_alpha(_pulse);
@@ -236,7 +236,7 @@ function level_draw_stars(_alpha) {
 }
 
 // ---------------------------------------------------------------------
-//  Decoracion delante de las plataformas (detras de los slimes)
+//  Decoration in front of the platforms (behind the slimes)
 // ---------------------------------------------------------------------
 function level_draw_decor() {
     if (event_type != ev_draw || event_number != 0) return;
@@ -246,17 +246,17 @@ function level_draw_decor() {
     var i;
 
     switch (L.theme) {
-        case 1: // flora alienigena en el suelo
+        case 1: // alien flora on the ground
             for (i = 0; i < 9; i++) {
                 var _fx = 40 + i * 150;
                 draw_sprite_ext(alienfloraall, 0, _fx, 608 - 128 * 0.7 + 4, 0.7, 0.7, sin(_t * 1.2 + i) * 3, c_white, 0.9);
             }
             break;
-        case 2: // accesorios del desierto
+        case 2: // desert props
             draw_sprite_ext(spr_DesertProps, 0, 300, 608 - 54 * 1.5, 1.5, 1.5, 0, c_white, 1);
             draw_sprite_ext(spr_DesertProps, 0, 820, 608 - 54 * 1.5, -1.5, 1.5, 0, c_white, 1);
             break;
-        case 4: // vapor sobre la lava
+        case 4: // steam over the lava
             gpu_set_blendmode(bm_add);
             draw_set_alpha(0.25 + sin(_t * 3) * 0.1);
             draw_rectangle_colour(520, 560, 760, 640, c_black, c_black, make_colour_rgb(255, 80, 0), make_colour_rgb(255, 80, 0), false);
