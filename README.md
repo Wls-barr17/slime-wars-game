@@ -231,7 +231,9 @@ Press **`F12`** while playing to save your own screenshot. On Windows it goes to
 
 ## 👨‍💻 Author
 
-**Wilson Barrera**
+**Wilson Barrera
+  Gerson Chamorro
+**
 
 *Slime Wars* is a 2–4 player local arena fighting game developed with **GameMaker Studio 2**.
 
